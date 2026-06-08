@@ -1,0 +1,21 @@
+name: Beta App CI-CD Pipeline
+
+on:
+  push:
+    branches: [ "main" ] # Robot hanya bekerja jika ada perubahan yang masuk ke branch main
+
+jobs:
+  lint-test:
+    runs-on: ubuntu-latest # Robot meminjam server Linux Ubuntu di cloud GitHub
+
+    steps:
+    - name: Ambil Kode Terbaru
+      uses: actions/checkout@v4
+
+    - name: Setup PHP Environment
+      uses: shivammathur/setup-php@v2
+      with:
+        php-version: '8.2'
+
+    - name: Cek Eror Sintaks PHP (Linting)
+      run: php -l app/index.php
